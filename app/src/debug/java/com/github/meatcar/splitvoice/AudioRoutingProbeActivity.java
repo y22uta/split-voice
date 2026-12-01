@@ -120,7 +120,7 @@ public final class AudioRoutingProbeActivity extends Activity {
                     .setSampleRate(SAMPLE_RATE).setChannelMask(AudioFormat.CHANNEL_IN_MONO).build();
             try {
                 manager.setMode(AudioManager.MODE_IN_COMMUNICATION);
-                Log.i(TAG, "Audio ports " + Arrays.stream(manager.getDevices(AudioManager.GET_DEVICES_ALL))
+                Log.i(TAG, "Audio ports " + Arrays.stream(manager.getDevices(AudioManager.GET_DEVICES_INPUTS | AudioManager.GET_DEVICES_OUTPUTS))
                         .map(device -> (device.isSource() ? "input " : "output ") + describe(device))
                         .collect(Collectors.joining(", ", "[", "]")));
                 Log.i(TAG, "Available communication devices " + manager.getAvailableCommunicationDevices()
