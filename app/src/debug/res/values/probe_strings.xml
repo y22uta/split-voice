@@ -1,0 +1,6 @@
+<resources>
+    <string name="probe_starting">Starting audio routing probe…</string>
+    <string name="probe_permission">Microphone permission is required. Grant it in App info and reopen the probe.</string>
+    <string name="probe_close">Close probe</string>
+    <string name="probe_failed">Audio probe failed. See SplitVoiceProbe in logcat.</string>
+</resources>

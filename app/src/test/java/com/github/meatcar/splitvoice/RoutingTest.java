@@ -17,6 +17,8 @@ public class RoutingTest {
     static final Device DJI_OUT = new Device(21, false, TYPE_USB_DEVICE, "card=1;device=0", "DJI Mic");
     static final Device WIRED = new Device(30, true, TYPE_WIRED_HEADSET, "", "Headset");
     static final Device WIRED_OUT = new Device(31, false, TYPE_WIRED_HEADSET, "", "Headset");
+    static final Device VICTOR = new Device(50, false, TYPE_BLUETOOTH_A2DP, "33:44", "HA-FW1000T");
+    static final Device VICTOR_SCO = new Device(51, false, TYPE_BLUETOOTH_SCO, "33:44", "HA-FW1000T");
 
     private static Routing.Plan auto(Set<String> refused, Device... connected) {
         return Routing.plan(Settings.AUTO, null, List.of(connected), refused);
@@ -63,6 +65,28 @@ public class RoutingTest {
         assertEquals(Routing.Plan.NONE, Routing.plan("deleted", null, List.of(DJI, JABRA), Set.of()));
         Profile empty = new Profile("e", "Empty", List.of(), List.of());
         assertEquals(Routing.Plan.NONE, Routing.plan("e", empty, List.of(DJI, JABRA), Set.of()));
+    }
+
+    @Test public void a2dpIsSelectableOnlyAsAProfileOutput() {
+        Device input = new Device(52, true, TYPE_BLUETOOTH_A2DP, VICTOR.address(), VICTOR.name());
+        assertTrue(VICTOR.selectable());
+        assertFalse(input.selectable());
+        Profile profile = new Profile("p", "Desk", List.of(saved(input), saved(DJI)), List.of(saved(VICTOR)));
+        assertEquals(new Routing.Plan(DJI, VICTOR),
+                Routing.plan("p", profile, List.of(input, DJI, VICTOR), Set.of()));
+        assertEquals(new Routing.Plan(DJI, null), auto(Set.of(), DJI, VICTOR));
+        assertEquals(new Routing.Plan(DJI, VICTOR_SCO), auto(Set.of(), DJI, VICTOR_SCO, VICTOR));
+    }
+
+    @Test public void a2dpMatchesItsAddressAndNeverSubstitutesSco() {
+        Device renamed = new Device(53, false, TYPE_BLUETOOTH_A2DP, VICTOR.address(), "Victor");
+        Device other = new Device(54, false, TYPE_BLUETOOTH_A2DP, "55:66", VICTOR.name());
+        Profile profile = new Profile("p", "Desk", List.of(), List.of(saved(VICTOR)));
+        assertEquals(new Routing.Plan(null, renamed),
+                Routing.plan("p", profile, List.of(VICTOR_SCO, other, renamed), Set.of()));
+        assertEquals(Routing.Plan.NONE, Routing.plan("p", profile, List.of(VICTOR_SCO, other), Set.of()));
+        assertEquals(Routing.Plan.NONE,
+                Routing.plan("p", profile, List.of(VICTOR, VICTOR_SCO), Set.of(VICTOR.key())));
     }
 
     static Device saved(Device device) { return new Device(0, device.input(), device.type(), device.address(), device.name()); }

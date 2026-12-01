@@ -1,4 +1,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- NOTE: only for AudioServiceContractTest, which records as a voice chat app would -->
+    <!-- AudioServiceContractTest and the routing probe record as a voice chat app would. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <application>
+        <activity android:name=".AudioRoutingProbeActivity"
+            android:exported="true" android:permission="android.permission.DUMP"
+            android:launchMode="singleTask" />
+    </application>
 </manifest>

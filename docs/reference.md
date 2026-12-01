@@ -29,9 +29,10 @@ When no listed device is connected, Android chooses for that side. A deleted pro
 | USB or wired mic | USB device, USB headset, wired headset |
 | Headphones | LE Audio headset, hearing aid, wired headset or headphones, USB headset, Bluetooth SCO |
 | Mics in a profile | Phone mic, USB device, headset or accessory, wired headset, LE Audio headset, Bluetooth SCO, line in |
-| Outputs in a profile | Phone speaker or earpiece, LE Audio headset or speaker, hearing aid, wired headset or headphones, USB device or headset, Bluetooth SCO |
+| Outputs in a profile | Phone speaker or earpiece, LE Audio headset or speaker, hearing aid, wired headset or headphones, USB device or headset, Bluetooth SCO or A2DP |
 
 Profiles find a saved device again by Bluetooth address, by product name for USB and wired devices, and by type for the phone's own devices.
+A2DP is a profile output. Android decides whether the active voice stream can use that endpoint.
 
 ## Rules
 
