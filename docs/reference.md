@@ -33,6 +33,7 @@ When no listed device is connected, Android chooses for that side. A deleted pro
 
 Profiles find a saved device again by Bluetooth address, by product name for USB and wired devices, and by type for the phone's own devices.
 A2DP is a profile output. Android decides whether the active voice stream can use that endpoint.
+Bluetooth Classic device labels include the endpoint type (A2DP or SCO) so entries with the same product name can be told apart.
 
 ## Rules
 

@@ -11,6 +11,10 @@ data class Device(val id: Int, val input: Boolean, val type: Int, val address: S
         AudioDeviceInfo.TYPE_BUILTIN_MIC -> context.getString(R.string.phone_mic)
         AudioDeviceInfo.TYPE_BUILTIN_SPEAKER -> context.getString(R.string.phone_speaker)
         AudioDeviceInfo.TYPE_BUILTIN_EARPIECE -> context.getString(R.string.phone_earpiece)
+        AudioDeviceInfo.TYPE_BLUETOOTH_A2DP, AudioDeviceInfo.TYPE_BLUETOOTH_SCO -> {
+            val typeLabel = Diagnostics.type(type)
+            if (name.isBlank()) typeLabel else context.getString(R.string.device_name_with_type, name, typeLabel)
+        }
         else -> name.ifBlank { Diagnostics.type(type) }
     }
 

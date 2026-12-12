@@ -93,6 +93,12 @@ public class AdvancedActivityTest {
         }
     }
 
+    @Test public void bluetoothClassicOutputLabelsIncludeTheirTypes() {
+        var context = RuntimeEnvironment.getApplication();
+        assertEquals("HA-FW1000T (bluetooth A2DP)", VICTOR.label(context));
+        assertEquals("HA-FW1000T (bluetooth SCO)", VICTOR_SCO.label(context));
+    }
+
     private static List<View> rowViews(android.app.Activity activity) {
         List<View> result = new ArrayList<>();
         collect(activity.findViewById(R.id.content), result);

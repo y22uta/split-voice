@@ -28,6 +28,7 @@
     <string name="choice_auto">Automatic</string>
     <string name="choice_off">Off</string>
     <string name="phone_mic">Phone mic</string>
+    <string name="device_name_with_type">%1$s (%2$s)</string>
     <string name="phone_speaker">Phone speaker</string>
     <string name="phone_earpiece">Phone earpiece</string>
 
