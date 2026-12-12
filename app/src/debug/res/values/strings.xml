@@ -1,0 +1,39 @@
+<resources>
+    <string name="probe_status_with_details">%1$s\n\n%2$s</string>
+    <string name="probe_title">Audio診断</string>
+    <string name="probe_check">次の準備が済んでいることを確認してください。\n\n• Shizuku が起動し、Split Voice が許可されている\n• DJI の USB-C 受信機を接続し、マイクの電源を入れている\n• イヤホンが Bluetooth で接続されている\n• Split Voice のプロファイルでマイクに DJI USB、イヤホンに HA-FW1000T の A2DP（SCO 以外）を設定し、「All apps（すべてのアプリ）」にそのプロファイルを選んでいる\n• 音楽など、ほかの音声を停止している\n\n診断中は4秒ごとに小さな確認音が鳴ります。イヤホンで確認音を聞きながら DJI マイクに向かって話してください。途中で DJI を数秒間ミュートしてから解除し、最後に「終了」を押してください。</string>
+    <string name="probe_start">診断を開始</string>
+    <string name="probe_end">終了</string>
+    <string name="probe_copy">結果をコピー</string>
+    <string name="probe_share">結果を共有</string>
+    <string name="probe_copied">診断結果をコピーしました</string>
+    <string name="probe_permission">診断にはマイクの許可が必要です。「診断を開始」で再試行してください。許可画面が出ない場合は、設定のアプリ情報でマイクを許可してください。</string>
+    <string name="probe_starting">診断を開始しています…</string>
+    <string name="probe_stopping">音声を停止し、結果を保存しています…</string>
+    <string name="probe_live">%1$s\nマイクのピーク（直近）: %2$d / 32768</string>
+    <string name="probe_header">診断開始。端末: %1$s %2$s、Android: %3$s (SDK %4$d)、アプリ: %5$s</string>
+    <string name="probe_before">開始前のモード: %1$d</string>
+    <string name="probe_devices">接続済み入力: %1$s\n接続済み出力: %2$s</string>
+    <string name="probe_comm_before">開始前の通信デバイス候補: %1$s</string>
+    <string name="probe_comm_during">通信モード要求後の通信デバイス候補: %1$s</string>
+    <string name="probe_sessions">音声セッション: 入力 %1$d、出力 %2$d</string>
+    <string name="probe_route">%1$s: %2$s\n  ルート一覧: %3$s</string>
+    <string name="probe_snapshot">%1$s\n%2$s\nisBluetoothScoOn: %3$s\nモード: %4$d\n通信デバイス: %5$s</string>
+    <string name="probe_interval">直近 %1$.1f 秒のマイクピーク: %2$d / 32768（全体最大: %3$d）</string>
+    <string name="probe_summary">API の観測結果（実際の音声経路の合否判定ではありません。イヤホンで実際に聞こえた確認音と、DJI に話したとき・ミュートしたときのピーク変化を確認してください）\nUSB 入力ルート: %1$s\nA2DP 出力ルート: %2$s\nSCO オンまたは SCO ルート: %3$s\nマイクピークの全体最大: %4$d / 32768</string>
+    <string name="probe_observed">観測あり</string>
+    <string name="probe_unobserved">観測なし</string>
+    <string name="probe_after">終了処理後のモード: %1$d（MODE_NORMAL = 0）</string>
+    <string name="probe_restore">MODE_NORMAL に戻す要求が完了しました</string>
+    <string name="probe_error">エラー（%1$s）\n%2$s</string>
+    <string name="probe_run_error">診断</string>
+    <string name="probe_record_error">録音の解放</string>
+    <string name="probe_track_error">再生の解放</string>
+    <string name="probe_restore_error">モードの復元</string>
+    <string name="probe_mode_error">終了時のモード確認</string>
+    <string name="probe_save_error">結果の保存</string>
+    <string name="probe_load_error">結果の読み込み</string>
+    <string name="probe_no_device">なし</string>
+    <string name="probe_device">%1$s（タイプ %2$d、%3$s）</string>
+    <string name="probe_redacted">[識別子省略]</string>
+</resources>

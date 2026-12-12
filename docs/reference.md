@@ -115,7 +115,7 @@ The recovery record is `routing-recovery`: `input` and `output`, each a list of 
 | `POST_NOTIFICATIONS` | The status notification and its call controls. Optional. |
 | `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE` | Watching for voice chats while any choice is on |
 
-Split Voice has no internet or microphone permission.
+Split Voice has no internet permission. Only debug builds declare microphone access for the audio routing probe and audio contract tests.
 
 ## Diagnostics
 
@@ -133,6 +133,8 @@ Split Voice has no internet or microphone permission.
 | Mic, Headphones | What Split Voice set, or who chose instead, by device type |
 | Refused | Device types Android refused this call |
 | Inputs, Outputs | Connected device types |
+
+Debug builds include the **Audio診断** launcher entry. The probe asks for microphone access when you tap **診断を開始**. It opens voice communication streams and plays a quiet tone every four seconds while Split Voice applies the saved profile. Tap **終了** to finish. Leaving the probe also ends the run. The latest report is saved in app-private storage and can be copied or shared from the probe. The report records Android API observations. Check the tone in the earphones and compare the mic peaks while speaking into and muting the DJI mic to assess the real audio path.
 
 ## What Split Voice calls
 
